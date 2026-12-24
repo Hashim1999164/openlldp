@@ -1,7 +1,7 @@
 # target programs to be installed in ${sbindir}
 sbin_PROGRAMS = lldpad dcbtool lldptool vdptool
 
-check_PROGRAMS = lldp_clif_test
+check_PROGRAMS = lldp_clif_test tlv_filter_overlap_test
 TESTS = $(check_PROGRAMS)
 
 # package nltest and vdptest, but do not install it anywhere
@@ -165,6 +165,8 @@ AM_DISTCHECK_CONFIGURE_FLAGS = --enable-debug
 lldp_clif_test_SOURCES = test/lldp_clif_test.c lldp_basman_clif.c lldp_util.c \
 	lldp_rtnl.c
 lldp_clif_test_LDFLAGS = -lrt $(LIBNL_LIBS)
+
+tlv_filter_overlap_test_SOURCES = test/tlv_filter_overlap_test.c
 
 ## netns/scapy integration test suite (test/pytest/): not part of the
 ## default `check` since it needs pytest+scapy and real root (to create
